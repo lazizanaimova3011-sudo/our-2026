@@ -1,225 +1,126 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OUR 2026 — Memory Book</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OUR 2026</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#260b13;color:#f4e6cf;
- font-family:'Cormorant Garamond',serif;
- min-height:100vh;overflow-x:hidden;
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #173d30;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Georgia, serif;
 }
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;
- background:radial-gradient(ellipse at 50% 40%,#70283a55,transparent 65%);
+
+.book {
+  width: 340px;
+  height: 460px;
+  background: #681d35;
+  border: 3px solid #c6a568;
+  border-radius: 8px 18px 18px 8px;
+  box-shadow: 12px 15px 30px #071b13;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #e7ca8e;
+  cursor: pointer;
+  transition: 1s;
+  position: relative;
 }
-.snow{position:fixed;top:-20px;color:#e9d5bd;
- animation:fall linear infinite;pointer-events:none;z-index:5}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-header{text-align:center;padding:32px 12px 10px}
-.topline{font-size:10px;letter-spacing:5px;color:#c9a66b}
-h1{
- font-family:'Playfair Display',serif;
- font-size:clamp(43px,12vw,76px);
- letter-spacing:5px;color:#e5c58c;
- margin:18px 0 5px;
- text-shadow:0 3px 25px #d0a35b55;
+
+.book::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #c6a568;
 }
-.subtitle{font-style:italic;font-size:20px;color:#e8d8c3}
-.ornament{color:#c9a66b;letter-spacing:9px;margin:18px}
-.cover{
- max-width:390px;margin:25px auto;padding:12px;
- border:1px solid #c9a66b;
- box-shadow:0 0 0 5px #260b13,0 0 0 6px #9c774a,0 15px 55px #0009;
- background:linear-gradient(145deg,#702638,#3b101e 65%,#250b13);
+
+.book h1 {
+  font-size: 55px;
+  text-align: center;
+  line-height: 1.1;
+  letter-spacing: 3px;
 }
-.inner{
- border:1px solid #c9a66b99;
- min-height:390px;padding:35px 20px;
- display:flex;flex-direction:column;
- align-items:center;justify-content:center;
- position:relative;text-align:center;
+
+.book p {
+  font-style: italic;
+  font-size: 17px;
 }
-.inner:before,.inner:after{
- content:"✦";position:absolute;color:#d5b477;font-size:25px
+
+.book small {
+  position: absolute;
+  bottom: 40px;
+  letter-spacing: 3px;
 }
-.inner:before{top:12px;left:15px}
-.inner:after{bottom:12px;right:15px}
-.small{letter-spacing:5px;color:#dfc18d;font-size:12px}
-.covertitle{
- font-family:'Playfair Display',serif;
- font-size:44px;line-height:1.2;color:#f1d7a5;
- margin:28px 0 12px;
-}
-.covertext{font-style:italic;font-size:21px;color:#ead8c1}
-.line{width:100px;height:1px;background:#c9a66b;margin:22px}
-button{
- cursor:pointer;border:1px solid #d3b276;
- background:linear-gradient(135deg,#e5c78e,#b48a50);
- color:#35101c;padding:13px 28px;
- font-family:inherit;font-size:17px;
- letter-spacing:2px;transition:.3s;
-}
-button:hover{transform:translateY(-3px);box-shadow:0 5px 20px #d4ae6e55}
-.album{display:none;max-width:430px;margin:35px auto;padding:15px}
-.page{
- background:#f0e3cf;color:#512334;
- min-height:440px;padding:28px 22px;
- border:7px double #c3a16a;
- box-shadow:0 15px 40px #0008;
- text-align:center;
-}
-.page h2{font-family:'Playfair Display',serif;font-size:32px}
-.page p{font-size:19px}
-.photo{
- width:100%;max-height:250px;object-fit:contain;
- margin:12px 0;border:6px solid white;
- box-shadow:0 3px 12px #0002;
-}
-.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0}
-.controls button{font-size:15px;padding:10px 17px}
-input,textarea{
- width:100%;padding:12px;margin:9px 0;
- background:#fff9ee;border:1px solid #c3a16a;
- color:#512334;font:17px Georgia,serif;
-}
-textarea{height:90px;resize:vertical}
-.form{display:none;margin-top:20px}
-footer{text-align:center;padding:35px 10px;color:#c9a66b;font-size:14px;letter-spacing:3px}
-.hidden{display:none}
 </style>
 </head>
 <body>
 
-<header>
- <div class="topline">A SPECIAL COLLECTION · 2026</div>
- <h1>OUR 2026</h1>
- <div class="subtitle">One year. Endless memories.</div>
- <div class="ornament">✧ ❦ ✧</div>
-</header>
-
-<div class="cover" id="cover">
- <div class="inner">
-  <div class="small">THE YEAR WE LIVED</div>
-  <div class="covertitle">Our Memory<br>Book</div>
-  <div class="line"></div>
-  <div class="covertext">Every moment has a story.</div>
-  <div class="ornament">❦</div>
-  <button onclick="openAlbum()">OPEN THE ALBUM</button>
-  <div class="small" style="margin-top:30px">EST. 2026 · FOREVER REMEMBERED</div>
- </div>
+<div class="book" onclick="openBook()">
+  <p>A COLLECTION OF MEMORIES</p>
+  <h1>OUR<br>2026</h1>
+  <p>Memories we made together</p>
+  <small>TAP TO OPEN ✦</small>
 </div>
+<div id="inside" style="display:none;background:#f4eddf;color:#641d32;padding:25px;width:340px;min-height:460px;text-align:center;">
+  <h2>OUR MEMORIES ♡</h2>
+  <p>Every moment has a story.</p>
 
-<section class="album" id="album">
- <div class="page">
-  <div class="small">OUR COLLECTION OF MEMORIES</div>
-  <h2 id="pageTitle">Dear 2026...</h2>
-  <div id="pageContent">
-   <p>Some moments deserve to live forever.</p>
-   <p style="font-size:35px;color:#b28a53">✧ ❦ ✧</p>
-   <p>Welcome to our little world of memories.</p>
-  </div>
-  <div class="small" id="pageNumber">PAGE 01</div>
- </div>
- <div class="controls">
-  <button onclick="previous()">← BACK</button>
-  <button onclick="next()">NEXT →</button>
- </div>
- <button onclick="showForm()" style="display:block;margin:auto">+ ADD YOUR MEMORY</button>
- <div class="form" id="form">
-  <h2 style="text-align:center">Your story ✨</h2>
-  <input id="username" placeholder="@your_username">
-  <input id="title" placeholder="Memory title">
-  <textarea id="memory" placeholder="Write your memory..."></textarea>
-  <label style="color:#e5c58c">Choose a photo</label>
-  <input id="photo" type="file" accept="image/*">
-  <button onclick="saveMemory()" style="width:100%">SAVE MEMORY</button>
- </div>
-</section>
+  <button onclick="createMemory()">✦ CREATE A MEMORY</button>
+  <button onclick="showMemories()">♡ OUR MEMORIES</button>
 
-<footer>MADE OF MEMORIES · OUR 2026</footer>
-
+  <div id="content"></div>
+</div>
 <script>
-let pages = [{
- title:"Dear 2026...",
- content:"Some moments deserve to live forever.",
- user:"OUR 2026",
- photo:""
-}];
-let current=0;
+let memories = [];
 
-function openAlbum(){
- document.getElementById('cover').style.display='none';
- document.getElementById('album').style.display='block';
- showPage();
- window.scrollTo(0,0);
+function openBook() {
+  document.querySelector('.book').style.display = 'none';
+  document.getElementById('inside').style.display = 'block';
 }
-function showPage(){
- let p=pages[current];
- document.getElementById('pageTitle').textContent=p.title;
- document.getElementById('pageContent').innerHTML='';
- let user=document.createElement('p');
- user.textContent=p.user;
- document.getElementById('pageContent').appendChild(user);
- if(p.photo){
-  let img=document.createElement('img');
-  img.src=p.photo;img.className='photo';
-  document.getElementById('pageContent').appendChild(img);
- }
- let text=document.createElement('p');
- text.textContent=p.content;
- document.getElementById('pageContent').appendChild(text);
- document.getElementById('pageNumber').textContent=
- 'PAGE '+String(current+1).padStart(2,'0');
+
+function createMemory() {
+  document.getElementById('content').innerHTML = `
+    <h3>New memory ✦</h3>
+    <input id="name" placeholder="Your name">
+    <input id="title" placeholder="Memory title">
+    <textarea id="story" placeholder="Your story"></textarea>
+    <button onclick="saveMemory()">SAVE ♡</button>
+  `;
 }
-function next(){
- if(current<pages.length-1){current++;showPage()}
+
+function saveMemory() {
+  let name = document.getElementById('name').value;
+  let title = document.getElementById('title').value;
+  let story = document.getElementById('story').value;
+
+  if (!name || !title || !story) {
+    alert('Fill in all fields!');
+    return;
+  }
+
+  memories.push({name, title, story});
+  alert('Memory saved! ♡');
 }
-function previous(){
- if(current>0){current--;showPage()}
-}
-function showForm(){
- document.getElementById('form').style.display='block';
-}
-function saveMemory(){
- let user=document.getElementById('username').value.trim();
- let title=document.getElementById('title').value.trim();
- let content=document.getElementById('memory').value.trim();
- let file=document.getElementById('photo').files[0];
- if(!user||!title||!content){
-  alert('Please fill in your username, title and memory.');
-  return;
- }
- function finish(photo){
-  pages.push({user,title,content,photo});
-  current=pages.length-1;
-  showPage();
-  document.getElementById('form').style.display='none';
-  document.getElementById('username').value='';
-  document.getElementById('title').value='';
-  document.getElementById('memory').value='';
-  document.getElementById('photo').value='';
- }
- document.getElementById('pageTitle').textContent=title;
- if(file){
-  let reader=new FileReader();
-  reader.onload=e=>finish(e.target.result);
-  reader.readAsDataURL(file);
- }else finish('');
-}
-for(let i=0;i<22;i++){
- let s=document.createElement('span');
- s.className='snow';s.textContent='❄';
- s.style.left=Math.random()*100+'%';
- s.style.animationDuration=(6+Math.random()*9)+'s';
- s.style.animationDelay=(-Math.random()*12)+'s';
- s.style.opacity=Math.random()*.7;
- s.style.fontSize=(8+Math.random()*12)+'px';
- document.body.appendChild(s);
+
+function showMemories() {
+  let content = document.getElementById('content');
+  content.innerHTML = '<h3>Our memories ♡</h3>';
+
+  memories.forEach(m => {
+    content.innerHTML += `
+      <h4>${m.title}</h4>
+      <small>by ${m.name}</small>
+      <p>${m.story}</p>
+      <hr>
+    `;
+  });
 }
 </script>
 </body>
